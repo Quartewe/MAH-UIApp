@@ -116,11 +116,14 @@ void ReleaseNativeCapturer() {
     }
 
     // 回调已放完，不会再往队里塞图
-    DrainPreviewQueue();
+    constexpr int kPreviewDrainTimeoutMs = 500;
+    const bool previewIdle = DrainPreviewQueue(kPreviewDrainTimeoutMs);
 
     if (g_capturer) {
-        if (g_capturer->reader) {
+        if (g_capturer->reader && previewIdle) {
             AImageReader_delete(g_capturer->reader);
+        } else if (g_capturer->reader) {
+            LOGE("ReleaseNativeCapturer: preview still rendering after %dms, retaining the reader", kPreviewDrainTimeoutMs);
         }
 
         delete g_capturer;
