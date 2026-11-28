@@ -287,7 +287,6 @@
     <string name="schedule_disabled">已停用</string>
     <string name="schedule_exact_alarm_blocked">系统未允许精确闹钟</string>
     <string name="schedule_exact_alarm_hint">未允许时定时可能被系统延后，甚至无法启动</string>
-    <string name="schedule_exact_alarm_grant">去允许</string>
     <string name="schedule_exact_alarm_settings">精确闹钟设置</string>
 
     <string name="schedule_edit_new">新建规则</string>
@@ -788,4 +787,18 @@
     <string name="config_share_resource">导入后使用资源：%1$s</string>
     <string name="config_share_saved">分享码已保存</string>
     <string name="config_share_stale">资源已更新，请重新预览导入</string>
+    <string name="schedule_health_title">调度环境检查</string>
+    <string name="schedule_health_fix">去修复</string>
+    <string name="schedule_health_backend">%1$s 未授权</string>
+    <string name="schedule_health_backend_desc">到点后的亮屏解锁、拉起与执行都靠它，请先完成授权</string>
+    <string name="schedule_health_battery">未加入电源管理白名单</string>
+    <string name="schedule_health_battery_desc">到点时系统可能延迟或拦下后台启动</string>
+    <string name="schedule_health_notification">通知权限未开启</string>
+    <string name="schedule_health_notification_desc">倒计时的「立即开始 / 取消」按钮与失败提醒都会看不见</string>
+    <string name="schedule_health_overlay">悬浮窗权限未授予</string>
+    <string name="schedule_health_overlay_desc">后台模式开了屏保，没有悬浮窗权限就盖不上</string>
+    <string name="schedule_health_wake_credential">亮屏解锁未填 PIN</string>
+    <string name="schedule_health_wake_credential_desc">设备设有锁屏密码，到点解锁会失败、本次执行被跳过。请在设置页「定时任务设置」里填写解锁 PIN</string>
+    <string name="schedule_go_to_settings">去设置</string>
+    <string name="common_later">稍后</string>
 </resources>
