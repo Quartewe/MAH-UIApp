@@ -824,4 +824,9 @@
     <string name="notification_shizuku_down_stopped">Shizuku has stopped; scheduled tasks cannot run until it is started again</string>
     <string name="schedule_reason_missed">The system did not wake the app on time; battery saving or background management may have cleared it. Allow auto-start and background activity</string>
     <string name="schedule_reason_missed_rebooted">Not run: the device was shut down or restarted afterwards and may have been off at the scheduled time</string>
+    <string name="msg_backend_connect_failed_brief">Could not connect to the %1$s privileged process</string>
+    <string name="notification_schedule_failed">Scheduled run did not start</string>
+    <string name="notification_schedule_skipped">Scheduled run skipped</string>
+    <string name="notification_schedule_detail">“%1$s”: %2$s</string>
+    <string name="schedule_missed_many">%1$d scheduled runs did not happen; the latest: %2$s</string>
 </resources>

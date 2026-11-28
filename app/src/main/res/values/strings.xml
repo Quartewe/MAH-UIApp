@@ -812,4 +812,9 @@
     <string name="notification_shizuku_down_stopped">Shizuku 已停止，重新启动前定时任务无法执行</string>
     <string name="schedule_reason_missed">到点未被系统唤起：应用可能被省电或后台管控清理，请允许自启动与后台运行</string>
     <string name="schedule_reason_missed_rebooted">未执行：此后设备关机或重启过，到点时可能处于关机状态</string>
+    <string name="msg_backend_connect_failed_brief">连接 %1$s 特权进程失败</string>
+    <string name="notification_schedule_failed">定时任务未能启动</string>
+    <string name="notification_schedule_skipped">定时任务已跳过</string>
+    <string name="notification_schedule_detail">「%1$s」：%2$s</string>
+    <string name="schedule_missed_many">%1$d 次定时没有执行，最近一次：%2$s</string>
 </resources>

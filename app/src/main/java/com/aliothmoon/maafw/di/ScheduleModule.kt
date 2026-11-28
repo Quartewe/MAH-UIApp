@@ -13,7 +13,7 @@ val scheduleModule = module {
     single { ScheduleStrategyStore(androidContext()) }
     single { ScheduleAlarmManager(androidContext()) }
     single { ScheduleTriggerLog() }
-    single { ScheduleMissedReporter(alarms = get(), store = get(), triggerLog = get()) }
+    single { ScheduleMissedReporter(alarms = get(), store = get(), triggerLog = get(), notifications = get()) }
     single {
         ShizukuDownMonitor(
             context = androidContext(),
