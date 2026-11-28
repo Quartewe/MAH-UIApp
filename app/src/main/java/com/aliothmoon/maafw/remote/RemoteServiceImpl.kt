@@ -268,7 +268,6 @@ class RemoteServiceImpl : RemoteService.Stub() {
 
     override fun setMonitorSurface(surface: Surface?) {
         Ln.i("$TAG: setMonitorSurface(${surface != null})")
-        VirtualDisplayManager.setMonitorSurface(surface)
         NativeBridgeLib.setPreviewSurface(surface)
     }
 
@@ -308,7 +307,7 @@ class RemoteServiceImpl : RemoteService.Stub() {
         StaleFrameGuard.blankIfVacant()
         val started = runner.start(runPlanJson)
         if (started) {
-            AppWatchdog.startWatching()
+            AppWatchdog.startWatching(runner::isRunning)
             StaleFrameGuard.start(runner::isRunning)
         }
         return started
