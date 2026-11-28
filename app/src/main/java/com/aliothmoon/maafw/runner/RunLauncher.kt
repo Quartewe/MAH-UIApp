@@ -48,7 +48,7 @@ sealed interface RunLaunchResult {
     data class Invalid(val diagnostics: List<Diagnostic>) : RunLaunchResult
 
     /** RunnerPort 拒绝原因；UiText 随 locale 解析（外壳自产走 resId，底层原文走 uiTextFromFramework） */
-    data class Rejected(val reason: UiText, val error: Throwable? = null) : RunLaunchResult
+    data class Rejected(val reason: UiText, val error: Throwable? = null, val alreadyRunning: Boolean = false) : RunLaunchResult
 
     /** 被某道 [RunPrecheck] 拦下，或 gating 挂载物挂了；[source] 指明是哪一道 */
     data class Blocked(val reason: UiText, val source: BlockSource, val error: Throwable? = null) : RunLaunchResult
@@ -204,7 +204,7 @@ class RunLauncher(
                 RunnerCommandResult.Accepted -> Unit
                 is RunnerCommandResult.Rejected -> {
                     finalize(engaged, RunEndReason.NotRun(NotRunCause.Rejected, command.reason, command.error))
-                    return RunLaunchResult.Rejected(command.reason, command.error)
+                    return RunLaunchResult.Rejected(command.reason, command.error, command.alreadyRunning)
                 }
             }
             requestId?.let(::remember)

@@ -131,4 +131,3 @@ fun ScheduleSetupWizard(
         dismissOnOutsideClick = true,
     )
 }
-

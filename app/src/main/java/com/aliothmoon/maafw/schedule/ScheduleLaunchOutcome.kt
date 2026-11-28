@@ -61,9 +61,11 @@ fun RunLaunchResult.toScheduleOutcome(): ScheduleLaunchOutcome = when (this) {
             ScheduleNotice.FAILED,
         )
 
-    // 多半已有一轮在跑：算跳过
     is RunLaunchResult.Rejected ->
-        ScheduleLaunchOutcome(TriggerResult.FAILED_START, TriggerFailureReason.REJECTED, reason, ScheduleNotice.SKIPPED)
+        ScheduleLaunchOutcome(
+            TriggerResult.FAILED_START, TriggerFailureReason.REJECTED, reason,
+            if (alreadyRunning) ScheduleNotice.SKIPPED else ScheduleNotice.FAILED,
+        )
 
     is RunLaunchResult.Blocked ->
         ScheduleLaunchOutcome(

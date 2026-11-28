@@ -55,7 +55,7 @@ class StubRunnerPort(
 
     override suspend fun start(plan: RunPlan, executionId: String): RunnerCommandResult = commandMutex.withLock {
         if (_state.value.phase != RunnerPhase.Idle) {
-            return RunnerCommandResult.Rejected(uiTextFromFramework("Busy"))
+            return RunnerCommandResult.Rejected(uiTextFromFramework("Busy"), alreadyRunning = true)
         }
         val context = ExecutionContext(executionId)
         currentContext = context

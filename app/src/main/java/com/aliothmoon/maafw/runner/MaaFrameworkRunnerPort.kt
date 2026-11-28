@@ -286,7 +286,7 @@ class MaaFrameworkRunnerPort(
 
     override suspend fun start(plan: RunPlan, executionId: String): RunnerCommandResult {
         if (_state.value.phase.isBusy) {
-            return RunnerCommandResult.Rejected(uiTextOf(R.string.msg_reject_already_running))
+            return RunnerCommandResult.Rejected(uiTextOf(R.string.msg_reject_already_running), alreadyRunning = true)
         }
         _state.value = RunnerState(
             phase = RunnerPhase.Preparing,
