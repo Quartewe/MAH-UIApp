@@ -368,6 +368,7 @@
     <string name="schedule_result_failed_start">Did not start</string>
     <string name="schedule_reason_configuration_missing">The bound run configuration was deleted</string>
     <string name="schedule_reason_invalid_plan">Configuration errors; the run could not be prepared</string>
+    <string name="schedule_reason_invalid_plan_detail">Configuration error (%1$s): %2$s</string>
     <string name="schedule_reason_blocked">A start check did not pass</string>
     <string name="schedule_reason_rejected">A run is already in progress</string>
     <string name="schedule_edit_configuration">Run configuration</string>
@@ -615,7 +616,6 @@
     <string name="diagnostic_configured_task_missing">Task "%1$s" is no longer in the project</string>
     <string name="diagnostic_runtime_no_resource">No resource is available to build the runtime environment</string>
     <string name="diagnostic_option_unset_without_default">Option "%1$s" is unset and has no default</string>
-    <string name="diagnostic_selected_case_missing">Option "%1$s" selects missing case "%2$s"</string>
     <string name="diagnostic_invalid_input">Option "%1$s" input "%2$s" is invalid: %3$s</string>
     <string name="diagnostic_checkbox_count_out_of_range">Option "%1$s" has %2$d selected; requirement: %3$s</string>
     <string name="diagnostic_integer_conversion_failed">Option "%1$s" input "%2$s" cannot be converted to an integer</string>

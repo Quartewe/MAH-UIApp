@@ -41,14 +41,10 @@ object TelemetrySummary {
         val selected = when (option) {
             is OptionDefinition.Show -> return
             is OptionDefinition.Choice -> {
-                val case = (value as? OptionValue.SingleCase)?.case
-                    ?.takeIf { s -> option.cases.any { it.name == s } }
-                    ?: option.effectiveDefaultCase
-                listOfNotNull(case)
+                listOfNotNull(option.selectedCase(value)?.name)
             }
 
-            is OptionDefinition.Checkbox ->
-                (value as? OptionValue.MultipleCases)?.cases ?: option.defaultCases
+            is OptionDefinition.Checkbox -> option.selectedCases(value)
 
             is OptionDefinition.Input -> {
                 val inputs = (value as? OptionValue.Inputs)?.values.orEmpty()
