@@ -26,6 +26,7 @@ dependencies {
     // JSON 侧只用 buildJsonObject 那套运行时 API，不碰 @Serializable，因此不需要序列化编译器插件
     implementation(libs.snakeyaml.engine)
     implementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.junit)
 }
 
 gradlePlugin {
