@@ -801,4 +801,13 @@
     <string name="schedule_health_wake_credential_desc">设备设有锁屏密码，到点解锁会失败、本次执行被跳过。请在设置页「定时任务设置」里填写解锁 PIN</string>
     <string name="schedule_go_to_settings">去设置</string>
     <string name="common_later">稍后</string>
+    <string name="schedule_health_backend_not_running">%1$s 未运行</string>
+    <string name="schedule_health_backend_unavailable">%1$s 不可用</string>
+    <string name="schedule_health_backend_down_desc">到点后的亮屏解锁、拉起与执行都靠它，请先启动对应服务</string>
+    <string name="msg_backend_not_running">%1$s 未运行</string>
+    <string name="msg_backend_connect_failed">连接 %1$s 特权进程失败：%2$s</string>
+    <string name="notification_action_open_shizuku">打开 Shizuku</string>
+    <string name="notification_shizuku_down_title">Shizuku 未运行</string>
+    <string name="notification_shizuku_down_after_boot">手机重启后需要重新启动 Shizuku，否则定时任务无法执行</string>
+    <string name="notification_shizuku_down_stopped">Shizuku 已停止，重新启动前定时任务无法执行</string>
 </resources>

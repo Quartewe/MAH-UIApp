@@ -90,6 +90,7 @@ class ScheduleViewModel(
         val snapshot = ScheduleHealthSnapshot(
             hasEnabledRule = strategies.any { it.enabled },
             backendGranted = access.isGranted(access.configuredBackend),
+            backendAvailable = access.isAvailable(access.configuredBackend),
             batteryWhitelist = system.batteryWhitelist,
             exactAlarmAllowed = exact,
             notification = system.notification,

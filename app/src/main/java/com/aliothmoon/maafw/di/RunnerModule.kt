@@ -13,6 +13,8 @@ import com.aliothmoon.maafw.runner.GameFpsWatcher
 import com.aliothmoon.maafw.runner.RemoteGameFpsReader
 import com.aliothmoon.maafw.telemetry.TelemetryController
 import com.aliothmoon.maafw.runner.ForegroundModePrecheck
+import com.aliothmoon.maafw.runner.PrivilegedAccessPrecheck
+import com.aliothmoon.maafw.runner.PrivilegedConnectHook
 import com.aliothmoon.maafw.runner.KeepAliveHook
 import com.aliothmoon.maafw.runner.MaaFrameworkRunnerPort
 import com.aliothmoon.maafw.runner.NotificationHook
@@ -136,10 +138,15 @@ val runnerModule = module {
             projectRepository = get(),
             configurationStore = get(),
             runnerPort = get(),
-            prechecks = listOf(com.aliothmoon.maafw.runner.PiReadyPrecheck(get()), ForegroundModePrecheck),
+            prechecks = listOf(
+                PrivilegedAccessPrecheck(get(), get()),
+                ForegroundModePrecheck,
+                com.aliothmoon.maafw.runner.PiReadyPrecheck(get()),
+            ),
             hooks = listOf(
                 SessionLogHook(get()),
                 NotificationHook(get()),
+                PrivilegedConnectHook(get()),
                 AutoSleepHook(get()),
                 WakeUnlockHook(get(), get<AppSettingsManager>()),
                 ScreenSaverHook(get<AppSettingsManager>(), get()),
