@@ -326,7 +326,7 @@ sealed interface SessionIntent {
      *
      * [surface] 区分入口：应用内前台仍拦，悬浮窗放行。定时不走这条 Intent。
      */
-    data class Start(val surface: TaskSurface = TaskSurface.InApp) : SessionIntent
+    data class Start(val surface: TaskSurface = TaskSurface.InApp, val startFromInstanceId: String? = null) : SessionIntent
     data object Stop : SessionIntent
 
     /**

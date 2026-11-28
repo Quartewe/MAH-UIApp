@@ -651,7 +651,7 @@ class SessionViewModel(
                 }
             }
 
-            is SessionIntent.Start -> start(intent.surface)
+            is SessionIntent.Start -> start(intent.surface, intent.startFromInstanceId)
             SessionIntent.Stop -> stop()
 
             // 不走 guarded：预览与配置写入无关，运行中反而更需要它
@@ -832,12 +832,12 @@ class SessionViewModel(
      * 前台拦截分两层：这里拦应用内入口（前台模式没有应用内的预览环境），
      * ForegroundModePrecheck 拦定时（没人看着的那轮不占主屏）；悬浮窗手动放行
      */
-    private suspend fun start(surface: TaskSurface) {
+    private suspend fun start(surface: TaskSurface, startFromInstanceId: String?) {
         if (surface == TaskSurface.InApp && appSettings.runMode.value == RunMode.FOREGROUND) {
             emitEffect(SessionEffect.ShowMessage(uiTextOf(R.string.runner_foreground_blocked)))
             return
         }
-        when (val result = runLauncher.launch(RunTrigger.Manual)) {
+        when (val result = runLauncher.launch(RunTrigger.Manual, startFromInstanceId = startFromInstanceId)) {
             // 手动发起不传 requestId，这条到不了
             RunLaunchResult.Started, RunLaunchResult.DuplicateRequest -> Unit
 
