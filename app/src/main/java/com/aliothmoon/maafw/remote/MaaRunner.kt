@@ -546,17 +546,17 @@ class MaaRunner(private val agentHost: AgentHost) {
                 AgentConnectOutcome.EXITED_EARLY -> {
                     session.close()
                     agentLib.MaaAgentClientDestroy(client)
-                    return failAgents(started, index, "agent ??????? ${agent.childExec}")
+                    return failAgents(started, index, "agent 在连接前退出：${agent.childExec}")
                 }
                 AgentConnectOutcome.CANCELLED -> {
                     session.close()
                     agentLib.MaaAgentClientDestroy(client)
-                    return failAgents(started, index, "agent ?????? ${agent.childExec}")
+                    return failAgents(started, index, "agent 连接已取消：${agent.childExec}")
                 }
                 AgentConnectOutcome.TIMED_OUT -> {
                     session.close()
                     agentLib.MaaAgentClientDestroy(client)
-                    return failAgents(started, index, "agent ????? ${agent.childExec}")
+                    return failAgents(started, index, "agent 连接超时：${agent.childExec}")
                 }
             }
             // 上面的超时只给连接用。留着它会卡住每次 custom 调用：识别算过 30s 就被判超时，
