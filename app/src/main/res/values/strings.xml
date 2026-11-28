@@ -810,4 +810,6 @@
     <string name="notification_shizuku_down_title">Shizuku 未运行</string>
     <string name="notification_shizuku_down_after_boot">手机重启后需要重新启动 Shizuku，否则定时任务无法执行</string>
     <string name="notification_shizuku_down_stopped">Shizuku 已停止，重新启动前定时任务无法执行</string>
+    <string name="schedule_reason_missed">到点未被系统唤起：应用可能被省电或后台管控清理，请允许自启动与后台运行</string>
+    <string name="schedule_reason_missed_rebooted">未执行：此后设备关机或重启过，到点时可能处于关机状态</string>
 </resources>

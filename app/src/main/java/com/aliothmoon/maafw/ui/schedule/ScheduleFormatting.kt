@@ -81,6 +81,8 @@ fun TriggerFailureReason.asUiText(): UiText = when (this) {
     TriggerFailureReason.INVALID_PLAN -> uiTextOf(R.string.schedule_reason_invalid_plan)
     TriggerFailureReason.BLOCKED -> uiTextOf(R.string.schedule_reason_blocked)
     TriggerFailureReason.REJECTED -> uiTextOf(R.string.schedule_reason_rejected)
+    TriggerFailureReason.MISSED -> uiTextOf(R.string.schedule_reason_missed)
+    TriggerFailureReason.MISSED_REBOOTED -> uiTextOf(R.string.schedule_reason_missed_rebooted)
 }
 
 /**

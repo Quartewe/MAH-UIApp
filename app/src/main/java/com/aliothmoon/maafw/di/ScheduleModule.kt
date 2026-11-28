@@ -1,6 +1,7 @@
 package com.aliothmoon.maafw.di
 
 import com.aliothmoon.maafw.schedule.ScheduleAlarmManager
+import com.aliothmoon.maafw.schedule.ScheduleMissedReporter
 import com.aliothmoon.maafw.schedule.ScheduleStrategyStore
 import com.aliothmoon.maafw.schedule.ScheduleTriggerLog
 import com.aliothmoon.maafw.schedule.ShizukuDownMonitor
@@ -12,6 +13,7 @@ val scheduleModule = module {
     single { ScheduleStrategyStore(androidContext()) }
     single { ScheduleAlarmManager(androidContext()) }
     single { ScheduleTriggerLog() }
+    single { ScheduleMissedReporter(alarms = get(), store = get(), triggerLog = get()) }
     single {
         ShizukuDownMonitor(
             context = androidContext(),
